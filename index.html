@@ -220,10 +220,9 @@ section{padding:84px 0}
 .pf article{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
 .pf .thumb{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;position:relative}
 .pf .thumb.dark{background:#111}.pf .thumb.mid{background:#2b2b28}.pf .thumb.light{background:#e9e5da;color:#111}
-.pf .thumb.shot{background-size:cover;background-position:top center;justify-content:flex-start}
-.pf .thumb.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.6) 100%)}
-.pf .thumb.shot .cat,.pf .thumb.shot .tt{position:relative;z-index:1;color:#fff}
-.pf .thumb.shot .cat{color:#e0b95a}
+.pf .thumb.shot{display:block;padding:0;background-size:cover;background-position:top center;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
+.pf .thumb.shot .cat{position:absolute;left:14px;top:14px;background:rgba(12,12,12,.78);color:#e0b95a;padding:5px 11px;border-radius:999px;letter-spacing:.14em}
+.pf .ttl{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:600;line-height:1.4;margin:0 0 8px;color:var(--ink,#111)}
 .pf .thumb .cat{font-size:12px;font-weight:800;letter-spacing:.22em;color:#c9a44a}
 .pf .thumb .tt{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:600;line-height:1.35;margin-top:8px}
 .pf .body{padding:20px 22px}
@@ -874,8 +873,12 @@ function buildHome(){
 }
 
 function pfCard(x){
-  var bg=x.img?" style='background-image:url("+x.img+")'":"";
-  return "<article><div class='thumb "+x.tone+(x.img?" shot":"")+"'"+bg+"><span class='cat'>"+esc(x.cat)+"</span>"+
+  if(x.img){
+    return "<article><div class='thumb shot' style='background-image:url("+x.img+")'><span class='cat'>"+esc(x.cat)+"</span></div>"+
+      "<div class='body'><h3 class='ttl'>"+esc(x.tt)+"</h3><p>"+esc(x.d)+"</p>"+
+      "<span class='ex'>"+esc(x.ex||"")+"</span></div></article>";
+  }
+  return "<article><div class='thumb "+x.tone+"'><span class='cat'>"+esc(x.cat)+"</span>"+
     "<span class='tt'>"+esc(x.tt)+"</span></div><div class='body'><p>"+esc(x.d)+"</p>"+
     "<span class='ex'>"+esc(x.ex||"")+"</span></div></article>";
 }
