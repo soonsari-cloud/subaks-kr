@@ -75,9 +75,26 @@
     });
   });
 
-  /* 문의: 누른 상품을 골라 둔다. 접수 기능은 아직 없어 저장·전송하지 않는다 */
+  /* 문의: 누른 상품을 골라 둔다. */
   var f = $('form'); if (!f) return;
   var n = +(new URLSearchParams(location.search).get('svc') || 0); if (n > 0 && n < f.elements.svc.options.length) f.elements.svc.selectedIndex = n;
   all('[data-svc]').forEach(function (a) { a.addEventListener('click', function () { f.elements.svc.selectedIndex = +a.getAttribute('data-svc'); }); });
-  f.addEventListener('submit', function (e) { e.preventDefault(); $('.msg').textContent = '아직 접수를 시작하지 않아 보내지지 않았습니다. 적으신 내용은 저장하지 않았습니다.'; });
+  /* 문의: 적은 내용을 채운 메일 쓰기 창을 연다. 홈페이지에는 저장하지 않는다 */
+  var TO = 'info@subaks.kr', say = $('.msg'), cp = $('.cp');
+  function text() { return '가게 이름: ' + f.elements.shop.value.trim() + '\n필요한 것: ' + f.elements.svc.value + '\n\n' + f.elements.msg.value.trim(); }
+  function copy() { return navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject(); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var miss = !f.elements.shop.value.trim() ? 'shop' : !f.elements.msg.value.trim() ? 'msg' : '';
+    if (miss) { say.textContent = miss === 'shop' ? '가게 이름을 적어 주세요.' : '문의 내용을 적어 주세요.'; f.elements[miss].focus(); return; }
+    var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('[제작 문의] ' + f.elements.shop.value.trim().slice(0, 40)) + '&body=';
+    var url = head + encodeURIComponent(text().replace(/\r?\n/g, '\r\n'));
+    cp.hidden = false;
+    say.textContent = '메일 쓰기 창에서 보내기를 눌러야 접수됩니다. 창이 안 열리면 내용을 복사해 ' + TO + '로 보내 주세요.';
+    /* 윈도 메일 프로그램은 긴 주소를 열지 못해, 길면 복사해 두고 붙여 넣게 한다 */
+    if (url.length > 2000 && !matchMedia('(hover: none)').matches) {
+      copy().then(function () { say.textContent = '내용이 길어 복사해 두었습니다. 열린 메일 쓰기 창에 붙여 넣고 보내 주세요. 받는 곳은 ' + TO + '입니다.'; location.href = head; }, function () { location.href = head; say.textContent = '내용이 길어 메일에 다 넣지 못했습니다. 아래 단추로 복사해 메일에 붙여 넣어 주세요.'; });
+    } else location.href = url;
+  });
+  cp.addEventListener('click', function () { copy().then(function () { say.textContent = '복사했습니다. ' + TO + '로 메일을 쓰고 붙여 넣어 주세요.'; }, function () { say.textContent = '복사하지 못했습니다. 문의 내용을 길게 눌러 직접 복사해 주세요.'; }); });
 })();
