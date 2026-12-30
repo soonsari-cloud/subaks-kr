@@ -40,3 +40,15 @@ html{scroll-padding-top:0}
 .col:nth-child(3)>img{transform:translateX(-18.7%);transition:filter .5s,transform .7s,left .7s}.col:nth-child(3).on>img{left:0;transform:none}
 @media(max-width:1000px){#shops{scroll-margin-top:0}.col:nth-child(3)>img{transform:translateX(-50%)!important;left:50%!important}}
 @media(max-width:640px){.p1 .bg{height:64%;object-position:63% 50%}.p1::after{background:linear-gradient(transparent 26%,#0c0e0d 62%)}}
+/* 404 화면(없는 주소) */
+.nf-body{background:#0c0e0d;color:#fff;min-height:100vh;min-height:100svh;display:grid;place-items:center;margin:0}
+.nf{max-width:560px;padding:48px 24px;text-align:center;display:grid;gap:18px;justify-items:center}
+.nf .logo{color:#fff;font-weight:800;font-size:22px;letter-spacing:.02em}
+.nf-code{font-size:72px;font-weight:800;line-height:1;color:var(--red)}
+.nf h1{font-size:28px;line-height:1.35}
+.nf p{color:var(--soft)}
+/* 12-30 회사 이름이 길어져도 문의 단추가 눌리지 않게 */
+.hd-cta{white-space:nowrap;flex:none}.hd nav a{white-space:nowrap}
+@media(max-width:1200px) and (min-width:1001px){.hd-in{gap:24px}.hd nav{gap:18px}}
+@media(max-width:1200px){.hd .logo span{display:block;margin:6px 0 0;padding:0;border:0;font-size:12.5px}}
+.ft2 .motto{flex:0 0 100%;margin-bottom:12px;color:#fff;font-size:17px;line-height:1.5}.ft2 .motto strong{display:block;font-size:clamp(26px,2.6vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
