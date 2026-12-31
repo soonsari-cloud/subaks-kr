@@ -1,3 +1,5 @@
+/* 저작권의 뒤 연도: 해가 바뀌면 저절로 바뀐다. 기기 날짜가 틀려도 2027 아래로는 안 내려간다 */
+document.querySelectorAll('.yr').forEach(function (e) { e.textContent = Math.max(2027, new Date().getFullYear()); });
 (function () {
   'use strict';
   var d = document, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
