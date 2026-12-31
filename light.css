@@ -61,3 +61,5 @@ body,.pg{background:#fff;color:var(--ink)}
 .cs.ax{padding-block:96px}.cs.ax>.wrap{display:block}.ax-t{font-size:clamp(36px,4.1vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.08;margin:0}.ax-t span{white-space:nowrap}
 @media(max-width:1000px){.cs.hq>.wrap{grid-template-columns:1fr}.cs.hq li>a,.cs.hq li:not(:has(a)){padding:24px 0}.cs.ax{padding-block:64px}.ax-t span{display:block}}
 @media(max-width:640px){.cs.hq li>a{grid-template-columns:1fr}.hq a i{grid-row:3;margin-top:8px}}
+/* 문의 단추 뺀 뒤: 메뉴 단추를 오른쪽 끝에 */
+.hd .burger{margin-left:auto}
