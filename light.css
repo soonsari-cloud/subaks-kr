@@ -49,3 +49,15 @@ body,.pg{background:#fff;color:var(--ink)}
 .mf-t{font:400 min(18.2vw,44svh)/.98 Anton,Impact,sans-serif;bottom:74px;white-space:nowrap}
 .mf-k{font-size:clamp(20px,2vw,32px);font-weight:700;bottom:28px}
 @media(max-width:1000px){.mf img{top:66px;height:calc(100% - 66px);object-position:29% 0}.mf-t{font-size:min(31vw,28svh)}.mf-t span{display:block}}
+
+/* 본사 첫 화면: 비전 문구 세 줄, 사업 브랜드, 회사 원칙 */
+.p1 h1{font-size:clamp(33px,9.7vw,56px);line-height:1.16}
+@media(min-width:1001px){.p1 h1{font-size:clamp(38px,3.35vw,64px)}.p1 p{max-width:min(27em,calc(51vw - max(120px,(100vw - 1240px)/2) - 32px))}}
+@media(max-width:1000px){.p1 .bg{height:calc(100svh - 580px)}}@media(max-width:640px){.p1 .bg{height:calc(100svh - 485px)}}
+.cs.hq>.wrap{grid-template-columns:.62fr 1.38fr}.cs.hq ul{margin:0}.cs.hq li{padding:0;border-top:1px solid var(--line)}.cs.hq li:last-child{border-bottom:1px solid var(--line)}
+.cs.hq li>a,.cs.hq li:not(:has(a)){display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:end;padding:30px 0;color:inherit;text-decoration:none}
+.hq b{font-size:clamp(26px,2.7vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.15}.hq span{grid-row:2;font-size:19px;color:#3c4540}.hq i{grid-row:2;font-style:normal;font-size:16px;font-weight:700}
+.hq a:hover b,.hq a:focus-visible b{color:#d4182c}.hq a i{text-decoration:underline;text-underline-offset:4px}.hq li:not(:has(a)) i{color:var(--mute)}
+.cs.ax{padding-block:96px}.cs.ax>.wrap{display:block}.ax-t{font-size:clamp(36px,4.1vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.08;margin:0}.ax-t span{white-space:nowrap}
+@media(max-width:1000px){.cs.hq>.wrap{grid-template-columns:1fr}.cs.hq li>a,.cs.hq li:not(:has(a)){padding:24px 0}.cs.ax{padding-block:64px}.ax-t span{display:block}}
+@media(max-width:640px){.cs.hq li>a{grid-template-columns:1fr}.hq a i{grid-row:3;margin-top:8px}}
