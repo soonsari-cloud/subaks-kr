@@ -83,12 +83,12 @@ document.querySelectorAll('.yr').forEach(function (e) { e.textContent = Math.max
   all('[data-svc]').forEach(function (a) { a.addEventListener('click', function () { f.elements.svc.selectedIndex = +a.getAttribute('data-svc'); }); });
   /* 문의: 적은 내용을 채운 메일 쓰기 창을 연다. 홈페이지에는 저장하지 않는다 */
   var TO = 'info@subaks.kr', say = $('.msg'), cp = $('.cp');
-  function text() { return '가게 이름: ' + f.elements.shop.value.trim() + '\n필요한 것: ' + f.elements.svc.value + '\n\n' + f.elements.msg.value.trim(); }
+  function text() { return '회사 또는 성함: ' + f.elements.shop.value.trim() + '\n필요한 것: ' + f.elements.svc.value + '\n\n' + f.elements.msg.value.trim(); }
   function copy() { return navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject(); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var miss = !f.elements.shop.value.trim() ? 'shop' : !f.elements.msg.value.trim() ? 'msg' : '';
-    if (miss) { say.textContent = miss === 'shop' ? '가게 이름을 적어 주세요.' : '문의 내용을 적어 주세요.'; f.elements[miss].focus(); return; }
+    if (miss) { say.textContent = miss === 'shop' ? '회사 이름이나 성함을 적어 주세요.' : '문의 내용을 적어 주세요.'; f.elements[miss].focus(); return; }
     var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('[사업문의] ' + f.elements.shop.value.trim().slice(0, 40)) + '&body=';
     var url = head + encodeURIComponent(text().replace(/\r?\n/g, '\r\n'));
     cp.hidden = false;
