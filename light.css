@@ -63,3 +63,5 @@ body,.pg{background:#fff;color:var(--ink)}
 @media(max-width:640px){.cs.hq li>a{grid-template-columns:1fr}.hq a i{grid-row:3;margin-top:8px}}
 /* 문의 단추 뺀 뒤: 메뉴 단추를 오른쪽 끝에 */
 .hd .burger{margin-left:auto}
+/* 첫 화면 단추 뺀 뒤 사진 높이 */
+@media(max-width:1000px){.p1 .bg{height:calc(100svh - 485px)}}@media(max-width:640px){.p1 .bg{height:calc(100svh - 400px)}.p1>.in{padding-bottom:64px}}
