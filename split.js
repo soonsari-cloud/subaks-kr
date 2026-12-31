@@ -87,7 +87,7 @@
     e.preventDefault();
     var miss = !f.elements.shop.value.trim() ? 'shop' : !f.elements.msg.value.trim() ? 'msg' : '';
     if (miss) { say.textContent = miss === 'shop' ? '가게 이름을 적어 주세요.' : '문의 내용을 적어 주세요.'; f.elements[miss].focus(); return; }
-    var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('[제작 문의] ' + f.elements.shop.value.trim().slice(0, 40)) + '&body=';
+    var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('[사업문의] ' + f.elements.shop.value.trim().slice(0, 40)) + '&body=';
     var url = head + encodeURIComponent(text().replace(/\r?\n/g, '\r\n'));
     cp.hidden = false;
     say.textContent = '메일 쓰기 창에서 보내기를 눌러야 접수됩니다. 창이 안 열리면 내용을 복사해 ' + TO + '로 보내 주세요.';
