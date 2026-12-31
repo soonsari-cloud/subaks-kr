@@ -84,3 +84,4 @@ body,.pg{background:#fff;color:var(--ink)}
 .ax-k{margin:22px 0 0;font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.5;word-break:keep-all}.ft2 .yr{font-weight:inherit;color:inherit}
 /* 브랜드 이름이 길어져 좁은 화면에서는 한 줄씩 */
 @media(max-width:640px){.cs.hq li:not(:has(a)){grid-template-columns:1fr}.hq li i{grid-row:3;margin-top:8px}.hq b{font-size:clamp(23px,6.6vw,28px)}}
+.bw{display:flex;flex-wrap:wrap;gap:2px 26px}.bw span{white-space:nowrap}
