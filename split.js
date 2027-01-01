@@ -113,3 +113,23 @@ document.querySelectorAll('.yr').forEach(function (e) { e.textContent = Math.max
     y = s;
   }, { passive: true });
 })();
+
+/* 맨 아래 메일 주소 옆 「주소 복사」 */
+(function () {
+  'use strict';
+  var m = document.querySelector('.ft2 .ml');
+  if (!m) return;
+  var ad = m.textContent.trim(), b = document.createElement('button'), w;
+  b.type = 'button'; b.className = 'mc'; b.textContent = '주소 복사'; b.setAttribute('aria-label', '이메일 주소 복사'); b.setAttribute('aria-live', 'polite');
+  m.insertAdjacentElement('afterend', b);
+  function old() {                       /* 복사 기능이 막힌 창(앱 안 브라우저 등)을 위한 예전 방식 */
+    var t = document.createElement('textarea'); t.value = ad; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, ad.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok;
+  }
+  function say(ok) { b.textContent = ok ? '복사했습니다' : '길게 눌러 복사해 주세요'; clearTimeout(w); w = setTimeout(function () { b.textContent = '주소 복사'; }, 2500); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(ad).then(function () { say(true); }, function () { say(old()); });
+    else say(old());
+  });
+})();
