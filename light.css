@@ -88,3 +88,9 @@ body,.pg{background:#fff;color:var(--ink)}
 /* 사업 분야 본사판: 맡는 브랜드 이름과 준비 중 표시 */
 .more .by{margin:0 0 18px;font-size:14.5px;font-weight:700;color:var(--ink)}.soon{display:inline-flex;align-items:center;min-height:52px;font-weight:700;color:var(--mute)}
 .nb{white-space:nowrap}
+
+/* 첫 화면 소리로 듣기 */
+.listen{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:52px;padding:0 24px 0 18px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.listen[hidden]{display:none}.listen:hover,.listen.on{background:var(--ink);color:#fff}.listen:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.listen i{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--red);margin-left:4px}.listen.on i{width:13px;height:14px;border:solid #fff;border-width:0 4px;margin-left:0}
+@media(max-width:1000px){.p1 .bg{height:calc(100svh - 565px)}}@media(max-width:640px){.p1 .bg{height:calc(100svh - 476px)}.listen{margin-top:20px}}
