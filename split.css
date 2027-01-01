@@ -17,4 +17,4 @@ body>.wrap>.ft2{margin-top:36px;padding-bottom:36px}
 @media(max-width:1000px){.cs{padding-block:68px}.cs>.wrap{grid-template-columns:1fr;gap:26px}.cs-l{font-size:18px}.cs dl div{grid-template-columns:88px 1fr}}
 /* 대표메일 */
 .ml{display:inline-block;padding:4px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.ft2 .ml{padding:10px 0}.mc{margin-left:12px;min-height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}@media(hover:hover){.mc:hover{background:var(--ink);color:#fff}}
+.ft2 .ml{padding:10px 0}@media(hover:hover){}
