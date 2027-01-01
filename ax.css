@@ -1,0 +1,23 @@
+/* 기업용 회사소개: 운영 체계·일하는 방식·슬로건 띠 (ax_make.py 가 만듦) */
+@font-face{font-family:"Anton AX";src:url(/assets/Anton-ax.woff2) format("woff2");font-display:swap}
+.ax-n{font:400 clamp(30px,3.3vw,52px)/1.06 "Anton AX",Impact,sans-serif;letter-spacing:.01em;color:var(--ink);margin-bottom:22px}
+.ax-w{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);margin-top:24px;border-top:2px solid var(--ink)}
+.cs .ax-w div,.cs .ax-w div:first-child{display:block;padding:30px 22px 8px 0;margin-right:22px;border:0;border-right:1px solid var(--line)}.cs .ax-w div:last-child{border:0;margin:0;padding-right:0}
+.ax-w dt{font:400 clamp(28px,2.4vw,40px)/1 "Anton AX",Impact,sans-serif;letter-spacing:.01em;margin-bottom:16px;white-space:nowrap}
+.ax-w div:last-child dt{color:var(--red)}
+.ax-w dd{margin:0;color:#3c4540;font-size:17px;line-height:1.65;word-break:keep-all}
+.cs .ax-l div,.cs .ax-l div:first-child{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.ax-l{margin-top:24px}.ax-l dt{font-weight:700}.ax-l dd{margin:0;color:#3c4540}
+.ax-p{margin-top:26px;padding-top:22px;border-top:2px solid var(--ink);font-weight:700;color:var(--ink)}
+.ax-s{background:#16000a;color:#fff;text-align:center;padding:124px 0 112px}
+.ax-s p{margin:0}
+.ax-k{font:400 15px/1 "Anton AX",Impact,sans-serif;letter-spacing:.34em;color:var(--red)}
+.ax-t{font:400 clamp(46px,7vw,118px)/1.02 "Anton AX",Impact,sans-serif;margin:26px 0 30px!important;letter-spacing:.005em}
+.ax-t span{display:block;white-space:nowrap}.ax-t span:last-child{color:var(--red)}
+.ax-m{font-size:clamp(18px,1.7vw,26px);font-weight:700;color:#f3e9eb}
+@media(max-width:1000px){.ax-n{font-size:clamp(28px,8vw,44px)}.ax-w{grid-template-columns:1fr 1fr}.cs .ax-w div,.cs .ax-w div:first-child{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:22px 14px 16px 0}.cs .ax-w div:last-child{grid-column:1/-1;border-bottom:0}.cs .ax-l div,.cs .ax-l div:first-child{grid-template-columns:104px 1fr}.ax-s{padding:84px 0 76px}.ax-t{font-size:clamp(40px,12.5vw,96px)}.ax-m{word-break:keep-all}}
+.cs .ax-b{margin-top:16px;max-width:none;font-weight:700;color:var(--ink);word-break:keep-all}
+.ax-f{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;margin:34px 0 0;font-size:14px;line-height:1.6;color:#3c4540}.ax-f b{letter-spacing:.04em;color:var(--ink)}.ax-f i{font-style:normal}
+.cs .ax-d{margin-top:26px;word-break:keep-all}.ax-p{word-break:keep-all}
+.ax-e dt{white-space:nowrap}@media(max-width:1000px){.cs .ax-e div,.cs .ax-e div:first-child{grid-template-columns:118px 1fr;gap:12px}}@media(max-width:400px){.ax-e dt{font-size:16px}}
+.cs h2.ax-n{font:400 clamp(30px,3.3vw,52px)/1.06 "Anton AX",Impact,sans-serif;letter-spacing:.01em;margin:0 0 22px}@media(max-width:1000px){.cs h2.ax-n{font-size:clamp(28px,8vw,44px)}}

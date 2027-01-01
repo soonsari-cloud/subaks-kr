@@ -89,7 +89,7 @@ document.querySelectorAll('.yr').forEach(function (e) { e.textContent = Math.max
     e.preventDefault();
     var miss = !f.elements.shop.value.trim() ? 'shop' : !f.elements.msg.value.trim() ? 'msg' : '';
     if (miss) { say.textContent = miss === 'shop' ? '회사 이름이나 성함을 적어 주세요.' : '문의 내용을 적어 주세요.'; f.elements[miss].focus(); return; }
-    var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('[사업문의] ' + f.elements.shop.value.trim().slice(0, 40)) + '&body=';
+    var head = 'mailto:' + TO + '?subject=' + encodeURIComponent('SUBAKS AI 사업 문의' + (f.elements.shop.value.trim() ? ' - ' + f.elements.shop.value.trim().slice(0, 40) : '')) + '&body=';
     var url = head + encodeURIComponent(text().replace(/\r?\n/g, '\r\n'));
     cp.hidden = false;
     say.textContent = '메일 쓰기 창에서 보내기를 눌러야 접수됩니다. 창이 안 열리면 내용을 복사해 ' + TO + '로 보내 주세요.';
@@ -99,4 +99,37 @@ document.querySelectorAll('.yr').forEach(function (e) { e.textContent = Math.max
     } else location.href = url;
   });
   cp.addEventListener('click', function () { copy().then(function () { say.textContent = '복사했습니다. ' + TO + '로 메일을 쓰고 붙여 넣어 주세요.'; }, function () { say.textContent = '복사하지 못했습니다. 문의 내용을 길게 눌러 직접 복사해 주세요.'; }); });
+})();
+
+/* 하위 메뉴: 내려 읽으면 접고, 올리면 보인다 */
+(function () {
+  'use strict';
+  var n = document.querySelector('.lnb'), h = document.querySelector('.hd'), y = window.scrollY;
+  if (!n || !h) return;
+  addEventListener('scroll', function () {
+    var s = Math.max(0, window.scrollY), d = s - y;
+    if (Math.abs(d) < 6) return;
+    n.classList.toggle('up', d > 0 && s + h.offsetHeight > n.parentNode.offsetTop + n.previousElementSibling.offsetTop + n.previousElementSibling.offsetHeight + 40);
+    y = s;
+  }, { passive: true });
+})();
+
+/* 맨 아래 메일 주소 옆 「주소 복사」 */
+(function () {
+  'use strict';
+  var m = document.querySelector('.ft2 .ml');
+  if (!m) return;
+  var ad = m.textContent.trim(), b = document.createElement('button'), w;
+  b.type = 'button'; b.className = 'mc'; b.textContent = '주소 복사'; b.setAttribute('aria-label', '이메일 주소 복사'); b.setAttribute('aria-live', 'polite');
+  m.insertAdjacentElement('afterend', b);
+  function old() {                       /* 복사 기능이 막힌 창(앱 안 브라우저 등)을 위한 예전 방식 */
+    var t = document.createElement('textarea'); t.value = ad; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, ad.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok;
+  }
+  function say(ok) { b.textContent = ok ? '복사했습니다' : '길게 눌러 복사해 주세요'; clearTimeout(w); w = setTimeout(function () { b.textContent = '주소 복사'; }, 2500); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(ad).then(function () { say(true); }, function () { say(old()); });
+    else say(old());
+  });
 })();
